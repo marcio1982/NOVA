@@ -1,93 +1,267 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NØVA | Moda feminina</title>
-  <meta name="description" content="NØVA — moda feminina com delicadeza e sofisticação. Vestidos, blusas, calças, saias, conjuntos e casacos.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZIPP | Loja de Roupas</title>
 
-  <!-- Fontes do Google (opcional: se estiver sem internet, o site usa fontes do sistema) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-  <link rel="stylesheet" href="style.css">
+body {
+    background: #f5f5f5;
+    color: #111;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 900;
+    color: #ff6b00;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff6b00;
+}
+
+.banner {
+    background: linear-gradient(120deg, #111, #333);
+    color: white;
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.banner h1 {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.banner span {
+    color: #ff6b00;
+}
+
+.banner p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff6b00;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.btn:hover {
+    background: #e65f00;
+}
+
+section {
+    padding: 60px 8%;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.produto {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 3px 12px #0001;
+    transition: 0.3s;
+}
+
+.produto:hover {
+    transform: translateY(-7px);
+}
+
+.produto img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.produto h3 {
+    margin: 15px;
+}
+
+.preco {
+    color: #ff6b00;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.produto button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.produto button:hover {
+    background: #ff6b00;
+}
+
+.sobre {
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.sobre p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+#carrinho {
+    font-weight: bold;
+    color: #ff6b00;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 8px;
+        font-size: 13px;
+    }
+
+    .banner h1 {
+        font-size: 43px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-  <a class="skip-link" href="#app">Pular para o conteúdo</a>
+<header>
+    <div class="logo">ZIPP.</div>
 
-  <!-- Faixa de aviso no topo (texto editável em products.js > CONFIG_LOJA.topo) -->
-  <div class="topbar" id="topbar"></div>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#carrinho">🛒 <span id="carrinho">0</span></a>
+    </nav>
+</header>
 
-  <!-- ================= CABEÇALHO ================= -->
-  <header class="header" id="header">
-    <div class="container header__inner">
+<div class="banner" id="inicio">
+    <h1>SEU ESTILO.<br><span>SUA IDENTIDADE.</span></h1>
+    <p>Vista sua personalidade. Vista ZIPP.</p>
+    <a href="#produtos" class="btn">COMPRAR AGORA</a>
+</div>
 
-      <!-- Botão do menu (celular) -->
-      <button class="icone-btn menu-btn" type="button" data-action="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+<section id="produtos">
+    <h2>🔥 NOSSA COLEÇÃO</h2>
 
-      <a href="#/" class="logo" aria-label="NØVA — página inicial">NØVA</a>
+    <div class="produtos">
 
-      <!-- Menu de navegação -->
-      <nav class="nav" id="nav" aria-label="Navegação principal">
-        <a href="#/" data-nav="">Início</a>
-        <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
-
-        <!-- Menu de categorias (preenchido pelo script.js) -->
-        <div class="nav__drop">
-          <button type="button" class="nav__drop-btn" data-action="drop-toggle" aria-haspopup="true" aria-expanded="false">
-            Categorias
-            <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="drop" id="menu-categorias"></div>
+        <div class="produto">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="Camiseta básica">
+            <h3>Camiseta ZIPP Basic</h3>
+            <p class="preco">R$ 79,90</p>
+            <button onclick="adicionar()">Adicionar ao carrinho</button>
         </div>
 
-        <a href="#/catalogo?novo=1">Novidades</a>
-        <a href="#/catalogo?promo=1">Ofertas</a>
-        <a href="#/contato" data-nav="contato">Contato</a>
-      </nav>
+        <div class="produto">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600" alt="Jaqueta">
+            <h3>Jaqueta Street</h3>
+            <p class="preco">R$ 189,90</p>
+            <button onclick="adicionar()">Adicionar ao carrinho</button>
+        </div>
 
-      <!-- Pesquisa -->
-      <form class="busca-header" id="form-busca" role="search">
-        <label class="sr-only" for="busca-header">Pesquisar produtos</label>
-        <input type="search" id="busca-header" name="busca" placeholder="Buscar produtos..." autocomplete="off">
-        <button type="submit" aria-label="Buscar">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        </button>
-      </form>
+        <div class="produto">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" alt="Calça jeans">
+            <h3>Calça Jeans ZIPP</h3>
+            <p class="preco">R$ 149,90</p>
+            <button onclick="adicionar()">Adicionar ao carrinho</button>
+        </div>
 
-      <!-- Favoritos e carrinho -->
-      <div class="acoes">
-        <a href="#/favoritos" class="icone-btn" aria-label="Meus favoritos">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          <span class="contador" id="cont-fav" hidden>0</span>
-        </a>
-        <a href="#/carrinho" class="icone-btn" aria-label="Meu carrinho">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          <span class="contador" id="cont-carrinho" hidden>0</span>
-        </a>
-      </div>
+        <div class="produto">
+            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=600" alt="Moletom">
+            <h3>Moletom Urban</h3>
+            <p class="preco">R$ 169,90</p>
+            <button onclick="adicionar()">Adicionar ao carrinho</button>
+        </div>
 
     </div>
-  </header>
+</section>
 
-  <!-- ================= CONTEÚDO (as páginas são desenhadas aqui pelo script.js) ================= -->
-  <main id="app" tabindex="-1"></main>
+<section class="sobre" id="sobre">
+    <h2>SOBRE A ZIPP</h2>
+    <p>
+        A ZIPP nasceu para quem não tem medo de mostrar seu estilo.
+        Nossa missão é trazer moda, atitude e personalidade para
+        o seu dia a dia. Não siga tendências. Crie seu próprio estilo.
+    </p>
+</section>
 
-  <!-- ================= RODAPÉ (preenchido pelo script.js) ================= -->
-  <footer class="rodape" id="rodape"></footer>
+<footer>
+    <h2 class="logo">ZIPP.</h2>
+    <p>Vista sua identidade.</p>
+    <p>© 2026 ZIPP - Todos os direitos reservados.</p>
+</footer>
 
-  <!-- Janela rápida (escolher tamanho/cor) -->
-  <div class="modal" id="modal"></div>
+<script>
+let quantidade = 0;
 
-  <!-- Mensagens de confirmação -->
-  <div class="toasts" id="toasts" aria-live="polite"></div>
+function adicionar() {
+    quantidade++;
+    document.getElementById("carrinho").innerText = quantidade;
+    alert("Produto adicionado ao carrinho!");
+}
+</script>
 
-  <!-- A ordem importa: primeiro os dados, depois a lógica -->
-  <script src="products.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>
